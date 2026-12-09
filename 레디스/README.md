@@ -1,10 +1,31 @@
+# Redis
+
+Redis를 백엔드 시스템 관점에서 학습하는 디렉터리입니다. 단순 구현보다 왜 Redis를
+쓰는지, 어떤 자료구조를 왜 골랐는지, 장애·동시성·TTL·메모리 정책에서 어떤 문제가
+생기는지 설명할 수 있는 것을 목표로 합니다.
+
+## 실행 환경
+
+이 디렉터리는 독립 uv 프로젝트입니다. 모든 명령은 `레디스/` 안에서 실행합니다.
+
+```bash
+docker compose up -d            # 로컬 Redis 실행 (REDIS_URL 기본값: redis://localhost:6379/0)
+uv sync --all-groups            # 의존성 설치
+uv run fastapi dev app/main.py  # 서버 실행
+uv run pytest -q                # 테스트 (Docker 실행 필요, compose up은 불필요)
+uv run ruff check .             # 린트
+uv run ruff format .            # 포맷
+```
+
 ## 학습 문서
 
 - [Redis Cache Aside and TTL Strategy](docs/cache-aside-ttl-strategy.md)
 
+## 학습 로드맵
+
 1) 자료구조 선택 질문: “왜 Redis를 썼고, 어떤 타입을 왜 골랐나?”
 
-Redis는 여러 네이티브 데이터 타입을 제공하고, 용도에 따라 성능/원자성/모델링이 달라진다.  ￼
+Redis는 여러 네이티브 데이터 타입을 제공하고, 용도에 따라 성능/원자성/모델링이 달라진다.
 
 구현 과제 A: “장바구니 + 재고 차감” 모델링
 	•	질문 포인트
@@ -19,7 +40,7 @@ Redis는 여러 네이티브 데이터 타입을 제공하고, 용도에 따라 
 	•	실패 시 롤백/재시도 전략?
 
 구현 과제 B: “랭킹/리더보드”
-	•	Sorted Set으로 점수 기반 랭킹(Top N, 내 순위)  ￼
+	•	Sorted Set으로 점수 기반 랭킹(Top N, 내 순위)
 	•	체크 포인트: 동점 처리, score 업데이트 빈도, range 조회 비용
 
 ⸻
@@ -59,7 +80,7 @@ Redis는 여러 네이티브 데이터 타입을 제공하고, 용도에 따라 
 
 4) 메모리/삭제 정책: “Redis가 메모리 꽉 차면 무슨 일이 벌어지나?”
 
-Redis는 maxmemory와 eviction policy로 초과 시 키를 내보내는 방식을 선택한다.  ￼
+Redis는 maxmemory와 eviction policy로 초과 시 키를 내보내는 방식을 선택한다.
 
 구현 과제: “eviction 정책별 캐시 히트율 비교”
 	•	질문 포인트
@@ -76,7 +97,7 @@ Redis는 maxmemory와 eviction policy로 초과 시 키를 내보내는 방식�
 
 5) 운영/성능 진단: “Redis 느려졌을 때 무엇부터 보나?”
 
-Redis는 latency 진단 가이드를 제공하고, 원인(커널/가상화/네트워크/명령어/백그라운드 작업 등)을 체계적으로 보라고 한다.  ￼
+Redis는 latency 진단 가이드를 제공하고, 원인(커널/가상화/네트워크/명령어/백그라운드 작업 등)을 체계적으로 보라고 한다.
 
 구현 과제: “SLOWLOG/latency spikes 재현”
 	•	질문 포인트
@@ -89,13 +110,13 @@ Redis는 latency 진단 가이드를 제공하고, 원인(커널/가상화/네�
 	•	데이터 모델 바꾸면 해결되는가?
 	•	pipelining/배치로 RTT 줄일 수 있는가?
 
-(참고로 “latency” 모니터링 주제는 공식 운영 문서가 가장 신뢰도가 높다.)  ￼
+(참고로 “latency” 모니터링 주제는 공식 운영 문서가 가장 신뢰도가 높다.)
 
 ⸻
 
 6) 보안: “Redis를 인터넷에 그냥 열어두면?”
 
-Redis는 보안 문서에서 접근 제어(ACL), 안전한 배포, 암호화(TLS) 등을 다룬다.  ￼
+Redis는 보안 문서에서 접근 제어(ACL), 안전한 배포, 암호화(TLS) 등을 다룬다.
 
 구현 과제: “ACL로 최소권한 사용자 만들기”
 	•	질문 포인트
@@ -118,17 +139,17 @@ Redis는 보안 문서에서 접근 제어(ACL), 안전한 배포, 암호화(TLS
 구현 과제 B: “작업 큐”
 	•	List 기반 간단 큐 (LPUSH/RPOP)
 	•	Streams 기반 컨슈머 그룹 큐(재처리/ACK)도 확장 학습(이벤트 로그 성격)
-(Streams는 Redis 데이터 타입 문서에서 공식적으로 다룸)  ￼
+(Streams는 Redis 데이터 타입 문서에서 공식적으로 다룸)
 
 ⸻
 
 추천 “학습 우선순위” (면접 대비 효율 순)
 	1.	TTL/캐싱 + stampede 방지
 	2.	원자성(트랜잭션, Lua) + 동시성 이슈 재현
-	3.	eviction 정책 + 메모리 모델링  ￼
-	4.	운영 진단(SLOWLOG/latency)  ￼
-	5.	자료구조 모델링(특히 Sorted Set, Hash)  ￼
-	6.	보안(ACL/TLS/네트워크 격리)  ￼
+	3.	eviction 정책 + 메모리 모델링
+	4.	운영 진단(SLOWLOG/latency)
+	5.	자료구조 모델링(특히 Sorted Set, Hash)
+	6.	보안(ACL/TLS/네트워크 격리)
 
 ⸻
 
