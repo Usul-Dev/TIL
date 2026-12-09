@@ -42,6 +42,12 @@
 - 명령어는 특별한 이유가 없으면 항상 `레디스` 디렉터리에서 실행한다.
 - 루트 `.venv`를 사용하지 않고 `레디스/.venv`를 사용한다.
 - PyCharm Interpreter는 `레디스/.venv/bin/python`으로 맞춘다.
+- 의존성 설치·린트·포맷은 아래를 사용한다.
+    ```
+    uv sync --all-groups
+    uv run ruff check .
+    uv run ruff format .
+    ```
 - 서버 실행은 아래 중 하나를 사용한다.
     ```
     uv run fastapi dev app/main.py
