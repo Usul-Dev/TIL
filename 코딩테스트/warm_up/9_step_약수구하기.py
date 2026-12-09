@@ -8,11 +8,11 @@ N, K = map(int, sys.stdin.readline().split())
 
 result = []
 for i in range(1, N + 1):
-	if K == len(result):
-		break
-	if N % i == 0:
-		result.append(i)
+    if K == len(result):
+        break
+    if N % i == 0:
+        result.append(i)
 try:
-	print(result[K - 1])
+    print(result[K - 1])
 except IndexError:
-	print(0)
+    print(0)

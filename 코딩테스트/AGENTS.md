@@ -21,4 +21,4 @@
 ## 코드 규칙
 
 - 풀이 파일은 `warm_up/` 아래 백준 단계별로 정리한다.
-- 포맷은 `pyproject.toml` 기준을 따른다. (py313, line-length 79, tab indent)
+- 공통 Python 포맷 규칙은 `../docs/python-guidelines.md`를 따른다.

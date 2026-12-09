@@ -6,5 +6,5 @@ import sys
 
 count = int(sys.stdin.readline())
 for i in range(1, count + 1):
-	back_tik = count - i
-	print(" " * back_tik + "*" * i)
+    back_tik = count - i
+    print(" " * back_tik + "*" * i)
