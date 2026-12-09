@@ -21,6 +21,13 @@
 - 한 커밋에는 하나의 목적만 포함한다.
 - 기능 추가와 리팩토링은 분리한다.
 
+## 브랜치 이름 규칙
+
+- 브랜치 이름은 `<type>/<slug>` 형식을 따른다.
+- type은 커밋 메시지 규칙의 type과 같다.
+- slug는 영어 소문자와 하이픈(`-`)으로 쓴다.
+    - 예: `docs/rag-agents-guide`, `ci/pr-auto-assign`
+
 ## PR 제목 규칙
 
 - PR 제목은 Conventional Commits 형식의 `<type>: <summary>`를 따른다.
