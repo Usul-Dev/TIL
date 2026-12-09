@@ -1,24 +1,23 @@
 # Agent Guidelines for Python Code Quality
 
+> 이 문서는 minimaxir의 [Python AGENTS.md (2026-02-23)](https://gist.github.com/minimaxir/10b780671ee5d695b4369b987413b38f)를 바탕으로 이 저장소에 맞게 고친 것이다. 원본의 `mypy`는 `ty`로 바꿨다.
+
 ## 이 문서는 고품질 파이썬 코드 유지 관리를 위한 지침을 제공합니다. 모든 AI 코딩 에이전트 및 기여자는 이 규칙을 반드시 준수해야 합니다.
 
 ## 핵심 원칙
-여러분이 작성하는 모든 코드는 반드시 완벽하게 최적화되어야 합니다.
-
-"완전 최적화"에는 다음이 포함됩니다.
-
-- 메모리와 런타임 측면에서 알고리즘의 빅오 표기법 효율성을 극대화합니다.
-- 적절한 경우 병렬화 및 벡터화를 사용합니다.
-- 코드 언어에 대한 적절한 스타일 규칙을 준수합니다(예: 코드 재사용 극대화(DRY)).
-- 사용자가 제시한 문제를 해결하는 데 절대적으로 필요한 코드 외에는 추가 코드가 없습니다(즉, 기술 부채가 없습니다).
-  - 파이썬 라이브러리를 사용하면 최적의 성능으로 함수를 구현하는 데 필요한 새 코드의 양을 크게 줄일 수 있고, 라이브러리 자체의 크기가 작고 오버헤드가 크지 않다면 항상 라이브러리를 사용하는 것이 좋습니다.
-
-코드를 사용자에게 전달하기 전에 완전히 최적화하지 않으면 100달러의 벌금이 부과됩니다. 코드가 완전히 최적화되지 않았다고 판단되면 다시 한번 최적화 작업을 진행할 수 있습니다.
+- 정확성을 먼저 지키고, 영리함보다 가독성과 유지보수성을 우선한다. 최적화는 측정해서 필요한 곳에만 한다.
+  - 출처
+    - PEP 20 [The Zen of Python](https://peps.python.org/pep-0020/#the-zen-of-python): "Readability counts.", "Simple is better than complex."
+    - Donald E. Knuth, "Structured Programming with go to Statements", Computing Surveys, Vol. 6, No. 4, December 1974, p. 268: "We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil. Yet we should not pass up our opportunities in that critical 3%.", "the universal experience of programmers who have been using measurement tools has been that their intuitive guesses fail."
+    - Anthropic [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): "Claude Opus 4.5 and Claude Opus 4.6 have a tendency to overengineer"
+  - 근거: 이 저장소는 학습용이라 맞는 결과를 내고, 그 코드를 읽고, 설명하고, 나중에 고칠 수 있는 것이 목표다. 틀린 결과를 내는 코드는 학습 기록으로 쓸 수 없으므로 정확성이 먼저다. Anthropic은 Claude Opus 4.5·4.6에 과설계 경향이 있다고 밝히므로, "모든 코드를 최대한 최적화하라" 같은 지시는 과설계를 부추길 수 있다. 어디가 느린지는 직감보다 측정이 정확하다. 필요 없는 코드는 읽고 고칠 대상만 늘린다.
+- 문제를 해결하는 데 필요한 코드만 작성한다.
+  - 가볍고 오버헤드가 작은 라이브러리로 새 코드를 크게 줄일 수 있다면 라이브러리를 사용한다.
 
 ## 선호하는 도구
 - uv를 사용하여 Python 패키지를 관리하고, .venv 파일이 없으면 생성하세요.
 - 콘솔에 오류를 보고할 때는 print 대신 logger.error를 사용하십시오.
-- For creating databases:
+- 데이터베이스를 만들 때:
   - 명시적으로 요청받지 않는 한 정규화 해제를 수행하지 마십시오.
   - 날짜 및 시간 관련 필드에는 항상 DATETIME/TIMESTAMP와 같이 가장 적절한 데이터 형식을 사용하십시오.
   - 중첩 필드에는 배열 데이터 형식을 사용하십시오. 절대로 텍스트/문자열 형식으로 저장하지 마십시오.
@@ -44,7 +43,7 @@
 
 ## 문서화
 - (**MUST**) 공개 함수, 클래스 및 메서드 중 복잡한 도메인 로직, 외부 I/O, 재사용 함수에는 독스트링을 작성합니다.
-- (**MUST**) 함수의 매개변수, 반환 값 및 발생 예외를 문서화합니다.
+- (**MUST**) 위 독스트링에는 매개변수, 반환 값 및 발생 예외를 적습니다.
 - 코드 변경 사항이 있을 때마다 댓글을 최신 상태로 유지하세요.
 - 복잡한 함수에 대한 예제를 독스트링에 포함하세요.
   - Example docstring:
@@ -97,9 +96,8 @@
 ## 테스트 (Testing)
 
 - 반드시(MUST) 복잡한 도메인 로직, 외부 I/O, 재사용 함수에는 단위 테스트를 작성한다.
-- 반드시(MUST) 외부 의존성(API, 데이터베이스, 파일 시스템)은 mock 처리한다.
 - 반드시(MUST) 테스트 프레임워크로 pytest를 사용한다.
-- 절대(NEVER) 생성한 테스트를 별도 파일로 저장하기 전에 실행하지 않는다.
+- 반드시(MUST) 생성한 테스트를 실행할 때는 일회성 명령으로 돌리지 말고 먼저 파일로 저장한다.
 - 절대(NEVER) 테스트 과정에서 생성된 파일을 삭제하지 않는다.
 - 테스트 출력 폴더는 .gitignore에 포함되어 있어야 한다.
 - Arrange-Act-Assert 패턴을 따른다.
@@ -162,10 +160,6 @@
 - 모든 테스트가 통과한다.
 - 타입 체크(ty)가 통과한다.
 - Ruff 포맷터 및 린터 검사가 통과한다.
-- 모든 함수에 docstring과 type hint가 존재한다.
+- "문서화" 섹션의 대상에 docstring이 있고, 모든 함수 시그니처에 type hint가 있다.
 - 주석 처리된 코드와 디버그 코드가 없다.
 - 하드코딩된 인증 정보가 없다.
-
-## 핵심 원칙 (Core Directive)
-
-- 영리함보다 가독성과 유지보수성을 우선한다.
