@@ -6,7 +6,7 @@ on:
 
 jobs:
   assign:
-    # fork·Dependabot PR은 GITHUB_TOKEN이 read-only라 건너뛴다.
+    # fork PR은 GITHUB_TOKEN이 read-only라 건너뛴다.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5

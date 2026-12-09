@@ -25,7 +25,7 @@
 
 - 브랜치 이름은 `<type>/<slug>` 형식을 따른다.
 - type은 커밋 메시지 규칙의 type과 같다.
-- slug는 영어 소문자와 하이픈(`-`)으로 쓴다.
+- slug는 영어 소문자, 숫자, 하이픈(`-`)으로 쓴다.
     - 예: `docs/rag-agents-guide`, `ci/pr-auto-assign`
 
 ## PR 제목 규칙
