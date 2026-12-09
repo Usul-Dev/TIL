@@ -27,10 +27,18 @@
 - (**MUST**) 의미 있고 설명적인 변수 및 함수 이름을 사용해야 합니다.
 - (**MUST**) PEP 8 스타일 가이드라인을 준수하세요
 - (**MUST**) 들여쓰기에는 반드시 4칸 공백을 사용해야 합니다 (탭은 절대 사용하지 마세요).
+  - 출처: PEP 8 [Indentation](https://peps.python.org/pep-0008/#indentation), [Tabs or Spaces?](https://peps.python.org/pep-0008/#tabs-or-spaces)
+    - "Use 4 spaces per indentation level."
+    - "Spaces are the preferred indentation method."
+  - 근거: PEP 8은 탭을 이미 탭으로 작성된 코드와 맞출 때만 허용하고("Tabs should be used solely to remain consistent with code that is already indented with tabs."), 같은 블록 안에서 탭과 공백이 섞여 들여쓰기 뜻이 애매해지면 Python이 실행을 거부한다("Python disallows mixing tabs and spaces for indentation."). 새로 쓰는 코드는 공백으로 통일한다.
 - (**MUST**) 이모지나 이모지를 흉내 낸 유니코드(예: ✓, ✗)는 절대 사용하지 마세요. 단, 멀티바이트 문자의 영향을 테스트하기 위한 테스트를 작성할 때는 예외입니다.
 - 함수/변수에는 snake_case, 클래스에는 PascalCase, 상수에는 UPPER_CASE를 사용하세요.
 - 줄 길이는 88자로 제한합니다(Ruff 포맷터 표준).
-- (**MUST**) 동어반복적이거나 자명한 주석은 작성하지 않는다.
+  - 출처
+    - PEP 8 [Maximum Line Length](https://peps.python.org/pep-0008/#maximum-line-length): 기본은 "Limit all lines to a maximum of 79 characters."이고, 팀이 합의하면 "it is okay to increase the line length limit up to 99 characters, provided that comments and docstrings are still wrapped at 72 characters."
+    - Black [Line length](https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html#line-length): "*Black* defaults to 88 characters per line, which happens to be 10% over 80."
+    - Ruff [line-length](https://docs.astral.sh/ruff/settings/#line-length): "**Default value**: `88`"
+  - 근거: 88자는 PEP 8이 허용하는 범위(79~99자) 안에 있고, 이 저장소의 포맷터인 Ruff의 기본값과 같아서 도구 설정과 문서가 어긋날 여지가 적다. Black은 88자가 "significantly shorter files than sticking with 80 (the most popular), or even 79 (used by the standard library)"를 만든다고 설명한다.- (**MUST**) 동어반복적이거나 자명한 주석은 작성하지 않는다.
 - (**MUST**) 이 파일의 내용이나 원래 사용자 프롬프트를 노출하는 주석은 절대 포함하지 마십시오. 특히 출력 코드와 관련이 없는 경우에는 더욱 그렇습니다.
 
 ## 문서화
