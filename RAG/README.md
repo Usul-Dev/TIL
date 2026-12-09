@@ -41,6 +41,6 @@ uv run ruff check .     # 린트
 uv run ruff format .    # 포맷
 ```
 
-임베딩·벡터스토어·LLM 호출 의존성은 첫 실습 티켓에서 `pyproject.toml`에
+임베딩·벡터스토어 의존성은 v2(벡터 검색) 실습에서 `pyproject.toml`에
 추가합니다. 공통 규칙은 루트 `../AGENTS.md`와 `../docs/python-guidelines.md`를
 따릅니다.
